@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#03040a" />
+    <meta
+      name="description"
+      content="粉色与淡紫色星光圣诞树，原生 JavaScript、Three.js 与 MediaPipe。"
+    />
+    <title>星光圣诞树 · Merry Christmas</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ctext y='60' font-size='60'%3E🎄%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.js" } }
+    </script>
+  </head>
+  <body data-theme="pink">
+    <canvas id="scene" aria-label="旋转的粒子圣诞树"></canvas>
+    <h1 id="greeting">merry Christmas</h1>
+    <div id="photo-access" aria-label="圣诞树照片"></div>
+    <nav class="toolbar" id="scene-controls" aria-label="圣诞树控制">
+      <div class="theme-picker" role="group" aria-label="主题">
+        <button data-theme="pink" aria-pressed="true">
+          <span class="swatch pink"></span>粉色
+        </button>
+        <button data-theme="lavender" aria-pressed="false">
+          <span class="swatch lavender"></span>淡紫色
+        </button>
+      </div>
+      <button id="scene-mode" aria-pressed="false">照片爱心</button>
+      <button id="upload" aria-describedby="photo-picker-help">选择照片</button>
+      <button id="reset-photos" hidden>恢复示例</button>
+      <button id="gestures" aria-pressed="false">开启手势互动</button>
+      <button id="fullscreen" aria-label="切换全屏">全屏</button>
+      <button id="hide-hud" aria-controls="scene-controls">隐藏按钮</button>
+    </nav>
+    <button
+      id="show-hud"
+      aria-label="显示底部操作按钮"
+      title="显示底部操作按钮"
+      aria-controls="scene-controls"
+      hidden
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+    </button>
+    <input
+      id="photo-files"
+      type="file"
+      accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif"
+      multiple
+      hidden
+    />
+    <p id="photo-picker-help" class="visually-hidden">
+      手机可从系统相册选择，电脑可按 Ctrl 或 Command 多选。最多 24
+      张，照片仅在当前设备处理，刷新后恢复示例。
+    </p>
+    <p id="photo-import-progress" role="status" aria-live="polite" hidden></p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <aside id="gesture-preview" hidden>
+      <span>GESTURE CAM</span
+      ><video id="camera" autoplay muted playsinline></video>
+      <p id="gesture-hint">张掌展开 · 捏合看照片 · 握拳收回</p>
+    </aside>
+    <dialog id="photo-dialog" aria-label="照片查看">
+      <div class="photo-card">
+        <button id="close-photo" aria-label="关闭照片">×</button>
+        <img id="full-photo" alt="" draggable="false" />
+        <footer>
+          <button id="previous-photo" aria-label="上一张照片">上一张</button
+          ><span id="photo-counter"></span
+          ><button id="next-photo" aria-label="下一张照片">下一张</button>
+        </footer>
+      </div>
+    </dialog>
+    <noscript>请开启 JavaScript 以查看圣诞树。</noscript>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
