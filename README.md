@@ -2,6 +2,14 @@
 
 原生 HTML、CSS、JavaScript ES Modules，使用 Three.js 0.182.0 与 MediaPipe Tasks Vision 0.10.21。没有框架、npm 运行依赖或构建步骤。
 
+## 在线访问
+
+- 粉色：https://992640451.github.io/christmas-tree/?theme=pink
+- 淡紫色：https://992640451.github.io/christmas-tree/?theme=lavender
+- 仓库：https://github.com/992640451/christmas-tree
+
+由 GitHub Pages 从 main 分支根目录发布，HTTPS 已启用。个人照片只在当前浏览器中处理，刷新后不会保留。
+
 ## 打开
 
 Windows：双击 `启动预览.cmd`，启动后访问终端里的本机地址。启动器需要电脑上已有 Node.js。
