@@ -299,7 +299,98 @@ body.ready #greeting {
   font-size: 12px;
   color: #d8ccde;
 }
+#gesture-preview button {
+  margin-top: 8px;
+  min-height: 36px;
+  width: 100%;
+  border: 1px solid #edcfe540;
+  border-radius: 8px;
+  background: #e3b6dd16;
+  font-size: 12px;
+}
+#gesture-guide {
+  width: min(620px, calc(100% - 28px));
+  max-height: 88vh;
+  max-height: 88dvh;
+  padding: 22px;
+  border: 1px solid #edcfe55c;
+  border-radius: 20px;
+  background: #130e1bf5;
+  color: var(--ink);
+  box-shadow: 0 20px 90px #0009;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
+}
+#gesture-guide::backdrop {
+  background: #03040ab8;
+  backdrop-filter: blur(5px);
+}
+#gesture-guide header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#gesture-guide h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 23px;
+}
+#close-gesture-guide {
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #edcfe540;
+  border-radius: 50%;
+  background: #e3b6dd16;
+  font-size: 26px;
+  line-height: 1;
+}
+.gesture-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.gesture-list > div {
+  padding: 16px;
+  border: 1px solid #edcfe529;
+  border-radius: 14px;
+  background: #e3b6dd08;
+}
+.gesture-list dt {
+  font-weight: 600;
+  color: var(--accent);
+}
+.gesture-list dt span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+.gesture-list dd {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+.gesture-guide-tip,
+.gesture-guide-note {
+  font-size: 13px;
+}
+.gesture-guide-note {
+  opacity: 0.75;
+  margin-bottom: 0;
+}
 @media (max-width: 700px) {
+  #gesture-guide {
+    padding: 18px;
+  }
+  .gesture-list {
+    grid-template-columns: 1fr;
+  }
+  #gesture-preview button {
+    min-height: 44px;
+  }
   #greeting,
   body[data-theme="lavender"] #greeting {
     top: 5%;
@@ -361,6 +452,7 @@ body.ready #greeting {
   }
 }
 
+#hud[hidden],
 .toolbar[hidden],
 #show-hud[hidden] {
   display: none;

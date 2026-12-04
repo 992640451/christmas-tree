@@ -67,7 +67,7 @@ sceneModeButton.addEventListener("click", async () => {
   }
 });
 
-const hud = document.querySelector("#scene-controls");
+const hud = document.querySelector("#hud");
 const hideHudButton = document.querySelector("#hide-hud");
 const showHudButton = document.querySelector("#show-hud");
 function setHudVisible(visible) {
@@ -77,6 +77,26 @@ function setHudVisible(visible) {
 }
 hideHudButton.addEventListener("click", () => setHudVisible(false));
 showHudButton.addEventListener("click", () => setHudVisible(true));
+
+const gestureGuide = document.querySelector("#gesture-guide");
+document.querySelectorAll(".gesture-help-trigger").forEach((button) =>
+  button.addEventListener("click", () => gestureGuide.showModal()),
+);
+document.querySelector("#close-gesture-guide").addEventListener("click", () =>
+  gestureGuide.close(),
+);
+gestureGuide.addEventListener("click", (event) => {
+  // Only clicks outside the dialog's visible bounds dismiss the backdrop.
+  if (event.target !== gestureGuide) return;
+  const bounds = gestureGuide.getBoundingClientRect();
+  if (
+    event.clientX < bounds.left ||
+    event.clientX > bounds.right ||
+    event.clientY < bounds.top ||
+    event.clientY > bounds.bottom
+  )
+    gestureGuide.close();
+});
 
 const files = document.querySelector("#photo-files");
 const uploadButton = document.querySelector("#upload");
@@ -140,6 +160,7 @@ document.querySelector("#fullscreen").addEventListener("click", async () => {
 const gestures = new GestureController({
   notify,
   onPose: async (pose) => {
+    if (gestureGuide.open) return;
     if (pose === "fist") {
       if (photos.isOpen) await photos.close();
       setSceneMode("tree");
@@ -151,7 +172,7 @@ const gestures = new GestureController({
     }
   },
   onMove: (delta) => {
-    if (!photos.isOpen) scene.rotation -= delta * 2.5;
+    if (!gestureGuide.open && !photos.isOpen) scene.rotation -= delta * 2.5;
   },
 });
 
